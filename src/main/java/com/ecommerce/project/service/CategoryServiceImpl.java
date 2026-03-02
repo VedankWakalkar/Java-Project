@@ -1,11 +1,12 @@
 package com.ecommerce.project.service;
 
+import com.ecommerce.project.exceptions.APIExceptions;
+import com.ecommerce.project.exceptions.ResourceNotFoundException;
 import com.ecommerce.project.model.Category;
 import com.ecommerce.project.repositories.CategoryRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.ArrayList;
@@ -22,6 +23,9 @@ public class CategoryServiceImpl implements CategoryService{
 
     @Override
     public List<Category> getAllCategory() {
+        if (categoryRepository.findAll().isEmpty()){
+            throw new APIExceptions("No Categories Found");
+        }
         return categoryRepository.findAll();
     }
 
@@ -30,6 +34,10 @@ public class CategoryServiceImpl implements CategoryService{
 
         // IMPORTANT: do NOT set categoryId manually when using @GeneratedValue
 
+        Category savedCategory = categoryRepository.findByCategoryName(category.getCategoryName());
+        if(savedCategory != null){
+            throw new APIExceptions("Catgory with the name"+category.getCategoryName()+" Already Exists !");
+        }
 //        category.setCategoryId(nextId++);
         categoryRepository.save(category);
     }
@@ -47,7 +55,7 @@ public class CategoryServiceImpl implements CategoryService{
 //        return "Category with id = "+categoryId+" deleted successfully.";
 
         Category savedCategory = categoryRepository.findById(categoryId)
-                .orElseThrow(()-> new ResponseStatusException(HttpStatus.NOT_FOUND,"Resource Not Found"));
+                .orElseThrow(()-> new ResourceNotFoundException("Category","CategoryId", categoryId));
         categoryRepository.deleteById(categoryId);
         return "Category with Category Id - "+ categoryId+ " deleted Successfully!";
     }
@@ -72,7 +80,7 @@ public class CategoryServiceImpl implements CategoryService{
 
         Category savedCategory = categoryRepository
                 .findById(categoryId)
-                .orElseThrow(()-> new ResponseStatusException(HttpStatus.NOT_FOUND, "Resource not Found"));
+                .orElseThrow(()-> new ResourceNotFoundException("Category","CategoryId", categoryId));
         category.setCategoryId(categoryId);
         savedCategory = categoryRepository.save(category);
         return savedCategory;
