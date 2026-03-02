@@ -1,0 +1,65 @@
+# Maven
+target/
+.mvn/
+*.jar
+*.war
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.backup
+release.properties
+dependency-reduced-pom.xml
+
+# IDE
+.idea/
+.vscode/
+*.iml
+*.iws
+*.ipr
+.classpath
+.project
+.settings/
+*.swp
+*.swo
+*~
+
+# Java
+*.class
+*.log
+*.ctxt
+.mtj.tmp/
+.cache-main
+.scala_dependencies
+.worksheet
+
+# OS
+.DS_Store
+Thumbs.db
+*.tmp
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Runtime
+*.pid
+*.seed
+*.pid.lock
+
+# Build
+build/
+dist/
+*.exe
+*.o
+*.so
+
+# Database
+*.db
+*.sqlite
+*.h2.db
+
+# Node (if used for frontend)
+node_modules/
+npm-debug.log
+yarn-error.log
