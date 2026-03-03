@@ -1,7 +1,7 @@
 # E-Commerce Project - Changes Documentation
 
 ## Overview
-This document outlines all the changes made to the e-commerce project, the reasons behind them, improvements achieved, and the git commands used to commit these changes.
+This document outlines all the changes made to the e-commerce project, the reasons behind them, and improvements achieved in the Java Spring Boot implementation.
 
 ---
 
@@ -148,111 +148,6 @@ import com.ecommerce.project.exceptions.ResourceNotFoundException;
 ✅ Prevents duplicate categories  
 ✅ Query generation is handled by Spring Data JPA  
 ✅ Clean and readable method naming  
-
----
-
-## Git Commit Commands
-
-Run the following commands to commit these changes with meaningful messages:
-
-### Step 1: Stage all changes
-```bash
-git add -A
-```
-
-### Step 2: Create individual commits for better organization
-
-**Commit 1: Add Spring validation dependency**
-```bash
-git commit -m "feat: add spring-boot-starter-validation dependency
-
-- Add spring-boot-starter-validation to pom.xml
-- Enable request body validation in controllers
-- Improve input validation and error handling"
-```
-
-**Commit 2: Add validation constraints to Category model**
-```bash
-git commit -m "feat: add validation constraints to Category model
-
-- Add @NotBlank annotation to categoryName field
-- Add @Size(min=3, max=20) constraint with custom message
-- Ensure data integrity at entity level
-- Prevent invalid category names from being saved"
-```
-
-**Commit 3: Add custom exception classes**
-```bash
-git commit -m "feat: implement custom exception handling
-
-- Create APIExceptions for general API errors
-- Create ResourceNotFoundException for missing resources
-- Provides better error context and messages
-- Enables centralized exception handling"
-```
-
-**Commit 4: Refactor CategoryRepository with custom finder method**
-```bash
-git commit -m "feat: add custom query method to CategoryRepository
-
-- Add findByCategoryName() method to check for duplicate categories
-- Enable unique category name validation
-- Prevent duplicate category entries in database"
-```
-
-**Commit 5: Refactor CategoryServiceImpl with improved validation**
-```bash
-git commit -m "refactor: enhance CategoryServiceImpl with validation and custom exceptions
-
-- Add duplicate name check in createCategory()
-- Add empty list check in getAllCategory()
-- Replace ResponseStatusException with ResourceNotFoundException
-- Improve error messages and exception handling
-- Follows Spring best practices for error handling"
-```
-
-**Commit 6: Simplify CategoryController with declarative validation**
-```bash
-git commit -m "refactor: simplify CategoryController using @Valid annotation
-
-- Add @Valid annotation to request body in createCategory() and updateCategory()
-- Remove redundant try-catch blocks from deleteCategory() and updateCategory()
-- Delegate exception handling to global exception handler
-- Improve code readability and maintainability
-- Reduce code duplication"
-```
-
----
-
-## Alternative: Single Comprehensive Commit
-
-If you prefer to commit all changes at once:
-
-```bash
-git add -A
-git commit -m "refactor: enhance category management with validation and exception handling
-
-Changes:
-- Add spring-boot-starter-validation dependency
-- Add validation constraints (@NotBlank, @Size) to Category model
-- Implement custom exception classes (APIExceptions, ResourceNotFoundException)
-- Add findByCategoryName() query method to CategoryRepository
-- Enhance CategoryServiceImpl with:
-  * Duplicate name validation on create
-  * Empty list check on get all
-  * Custom exception usage instead of ResponseStatusException
-- Simplify CategoryController:
-  * Add @Valid annotation to request bodies
-  * Remove redundant try-catch blocks
-  * Delegate to global exception handler
-
-Benefits:
-- Improved data integrity and validation
-- Better error handling and user feedback
-- Cleaner, more maintainable code
-- Follows Spring Boot best practices
-- Enhanced code readability"
-```
 
 ---
 
