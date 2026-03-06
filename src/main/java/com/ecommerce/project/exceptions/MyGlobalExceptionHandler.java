@@ -16,8 +16,6 @@ public class MyGlobalExceptionHandler {
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<Map<String , String>> myMethodArgumentNotValidException(MethodArgumentNotValidException e){
         Map<String , String> response = new HashMap<>();
-
-//        getBindingResult -> retrieve List of all error that are caught during the validation of method paramater
         e.getBindingResult().getAllErrors().forEach(err->{
             String fieldName = ((FieldError)err).getField();
             String errorMessage = err.getDefaultMessage();
